@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2",
-      "source": {
-        "revision": "7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
-        "path": "README.md",
-        "sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
-        "authors": [
-          "Felix Huber"
-        ],
-        "locator": "Comment, Huber’s primorial conjecture, line 7",
-        "prior_credit": "Felix Huber, OEIS A402360, revision 8, December 3, 2026, comment line 7."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $r\\ge 2$, let $B_r$ be the number of partitions of an $r$-element set and $P_r$ the product of the first $r$ primes. Does $P_r$ have exactly $B_r$ unordered factorizations into squarefree integers greater than one, and is it the least positive integer with that count?",
@@ -35,7 +23,43 @@
           "title": "具有贝尔数个平方自由因式分解的最小整数",
           "value": "猜想询问前若干素数的乘积是否对每个贝尔数给出具有该分解数的最小整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first required prime count is two. The comparison integer is positive. Factorization of one uses the empty multiset.",
+        "correspondence": {
+          "conclusion": "For each integer $r\\ge 2$, let $B_r$ be the number of partitions of an $r$-element set and $P_r$ the product of the first $r$ primes. Does $P_r$ have exactly $B_r$ unordered factorizations into squarefree integers greater than one, and is it the least positive integer with that count?",
+          "correspondence": "The first conjunct asserts attainment, and the second proves the proposed value is the minimum.",
+          "definitions": "The multiset type counts unordered factorizations. Its subtype is finite because every factor divides the input and the number of factors is bounded by the input.",
+          "hypotheses": "Count each multiset of squarefree factors greater than one once. Repeated factors are allowed. The empty multiset is the factorization of one. The Bell number counts set partitions, and the prime product uses the first primes in increasing order.",
+          "reviewer": "site-review-keZtkSrW79WBIQWTC-C82r0WNAi46Wla9YzWqzqAfcw",
+          "scope": "Comment, Huber’s primorial conjecture, line 7",
+          "source_statement": "Conjecture: a(A000110(r)) = A002110(r) for r >= 2."
+        },
+        "dependencies": "Mathlib Squarefree, Finpartition, multiset products and the increasing enumeration Nat.nth of the primes.",
+        "domains": "Natural numbers, multisets of natural factors, and finite set partitions.",
+        "evidence": {
+          "audit_sha256": "b345dbcf3bb33581516c6990adf7a5af17c783eeb062bda1f22672626460259a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d1c5132ef752684da03ea70519c89d54ec593eb1e51bef060097bedce058033"
+        },
+        "nonvacuity": "For the product of the first r primes, partitioning the prime factors into nonempty blocks gives a bijection to squarefree factorization multisets.",
+        "preparer": "site-publication-7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+        "reviewer": "site-review-keZtkSrW79WBIQWTC-C82r0WNAi46Wla9YzWqzqAfcw",
+        "source_sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
+        "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2"
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "Comment, Huber’s primorial conjecture, line 7",
+        "path": "README.md",
+        "prior_credit": "Felix Huber, OEIS A402360, revision 8, December 3, 2026, comment line 7.",
+        "revision": "7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+        "sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6"
+      },
+      "state": "ready",
+      "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2"
     }
   }
 }
