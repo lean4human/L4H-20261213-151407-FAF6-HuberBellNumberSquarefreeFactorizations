@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture: a(A000110(r)) = A002110(r) for r >= 2.",
+      "id": "primorial-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    huberSquarefreeFactorizationCount (huberFirstPrimesProduct r) = huberBellNumber r ∧\n      ∀ k : ℕ, 0 < k → huberSquarefreeFactorizationCount k = huberBellNumber r →\n        huberFirstPrimesProduct r ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+  "reading": {
+    "en": {
+      "contribution": "The target includes the attaining prime product and the bound on every integer with that count.",
+      "credit": "Felix Huber, OEIS A402360, revision 8, December 3, 2026, comment line 7.",
+      "motivation": "Determine the least integer with a prescribed Bell count of squarefree factorizations.",
+      "statement": "For each integer $r\\ge 2$, let $B_r$ be the number of partitions of an $r$-element set and $P_r$ the product of the first $r$ primes. Does $P_r$ have exactly $B_r$ unordered factorizations into squarefree integers greater than one, and is it the least positive integer with that count?",
+      "title": "Least integer with a Bell number of squarefree factorizations"
+    },
+    "zh": {
+      "contribution": "目标表述了素数乘积可达到该分解数以及它在所有可行整数中的最小性。",
+      "credit": "Felix Huber，OEIS 条目 A402360，二〇二六年十二月三日第 8 版，评注第 7 行。",
+      "motivation": "确定具有给定贝尔数个平方自由因式分解的最小整数。",
+      "statement": "对每个整数 $r\\ge 2$，设 $B_r$ 为 $r$ 元集合的划分数，$P_r$ 为前 $r$ 个素数的乘积。$P_r$ 是否恰有 $B_r$ 种分解为大于一的平方自由整数的无序因式分解，并且是具有该分解数的最小正整数？",
+      "title": "具有贝尔数个平方自由因式分解的最小整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-151407-FAF6-HuberBellNumberSquarefreeFactorizations",
+  "review_scope": {
+    "boundary_cases": "The first required prime count is two. The comparison integer is positive. Factorization of one uses the empty multiset.",
+    "correspondence": {
+      "conclusion": "For each integer $r\\ge 2$, let $B_r$ be the number of partitions of an $r$-element set and $P_r$ the product of the first $r$ primes. Does $P_r$ have exactly $B_r$ unordered factorizations into squarefree integers greater than one, and is it the least positive integer with that count?",
+      "correspondence": "The first conjunct asserts attainment, and the second proves the proposed value is the minimum.",
+      "definitions": "The multiset type counts unordered factorizations. Its subtype is finite because every factor divides the input and the number of factors is bounded by the input.",
+      "hypotheses": "Count each multiset of squarefree factors greater than one once. Repeated factors are allowed. The empty multiset is the factorization of one. The Bell number counts set partitions, and the prime product uses the first primes in increasing order.",
+      "reviewer": "site-review-keZtkSrW79WBIQWTC-C82r0WNAi46Wla9YzWqzqAfcw",
+      "scope": "Comment, Huber’s primorial conjecture, line 7",
+      "source_statement": "Conjecture: a(A000110(r)) = A002110(r) for r >= 2."
+    },
+    "dependencies": "Mathlib Squarefree, Finpartition, multiset products and the increasing enumeration Nat.nth of the primes.",
+    "domains": "Natural numbers, multisets of natural factors, and finite set partitions.",
+    "nonvacuity": "For the product of the first r primes, partitioning the prime factors into nonempty blocks gives a bijection to squarefree factorization multisets.",
+    "preparer": "site-publication-7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+    "reviewer": "site-review-keZtkSrW79WBIQWTC-C82r0WNAi46Wla9YzWqzqAfcw",
+    "source_sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
+    "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "Comment, Huber’s primorial conjecture, line 7",
+    "path": "README.md",
+    "prior_credit": "Felix Huber, OEIS A402360, revision 8, December 3, 2026, comment line 7.",
+    "revision": "7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+    "sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6"
+  },
+  "source_digest": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
+  "sources": {
+    "README.md": {
+      "sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def huberSquarefreeFactorizationCount (k : ℕ) : ℕ :=\n  Nat.card { factors : Multiset ℕ //\n    factors.prod = k ∧ ∀ m ∈ factors, 1 < m ∧ Squarefree m }\n\nnoncomputable def huberBellNumber (r : ℕ) : ℕ :=\n  Fintype.card (Finpartition (Finset.univ : Finset (Fin r)))\n\nnoncomputable def huberFirstPrimesProduct (r : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range r, Nat.nth Nat.Prime i\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    huberSquarefreeFactorizationCount (huberFirstPrimesProduct r) = huberBellNumber r ∧\n      ∀ k : ℕ, 0 < k → huberSquarefreeFactorizationCount k = huberBellNumber r →\n        huberFirstPrimesProduct r ≤ k\n",
+    "state": "preparing",
+    "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2"
+  },
+  "target_id": "proposition"
+}

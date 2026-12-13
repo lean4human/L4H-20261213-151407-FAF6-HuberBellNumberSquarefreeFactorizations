@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "二个素数时积为六，分解为单因子六或二乘三。一只有空分解。",
+      "clause": "primorial-minimum",
+      "conclusion": "素数积的分解数等于贝尔数，任一同计数正整数至少为该积。",
+      "definitions": "多重集的积固定且每个因子大于一并平方自由。初始素数按零起始编号取前 r 个，有限集合划分的基数给出贝尔数。",
+      "dependencies": "自然数素数枚举、有限划分、多重集乘积和平方自由对应原文所引的三个序列。",
+      "hypotheses": "因子可重复，排列不增加计数。最小值的比较范围排除零。",
+      "nonvacuity": "把不同素数按分块相乘与无序因式分解互逆。正整数的所有因子受该数约束，因子个数也有界。",
+      "quantifiers": "对每个不小于二的自然数和所有计数相符的正整数比较。",
+      "scope_and_credit": "猜想来自固定版第七行。有限计算未作为无穷范围最小性的证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d1c5132ef752684da03ea70519c89d54ec593eb1e51bef060097bedce058033",
+  "repository": "lean4human/L4H-20261213-151407-FAF6-HuberBellNumberSquarefreeFactorizations",
+  "reviewer_operation": "site-review-keZtkSrW79WBIQWTC-C82r0WNAi46Wla9YzWqzqAfcw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第七行的最小值等式同时要求可达性和最小性。第五行与第六行确定计数域、无序规则和空分解，两部分都在目标中。",
+  "source_digest": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
+  "target_id": "proposition"
+}
