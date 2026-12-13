@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-151407-FAF6-HuberBellNumberSquarefreeFactorizations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dc890c84412fccc6554bc8b6c1e19faa39e709d1f3c0e8ab3ac0599b300a11d2",
+      "source": {
+        "revision": "7ec5f4b8adfc0c53b82e84d239829c76c77c18f4",
+        "path": "README.md",
+        "sha256": "5a2254c362461aa159ff3fd0b34eed4dfba9ebed18dce2ce3c096221b31c48b6",
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "Comment, Huber’s primorial conjecture, line 7",
+        "prior_credit": "Felix Huber, OEIS A402360, revision 8, December 3, 2026, comment line 7."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $r\\ge 2$, let $B_r$ be the number of partitions of an $r$-element set and $P_r$ the product of the first $r$ primes. Does $P_r$ have exactly $B_r$ unordered factorizations into squarefree integers greater than one, and is it the least positive integer with that count?",
+          "title": "Least integer with a Bell number of squarefree factorizations",
+          "value": "The conjecture asks whether the squarefree product gives the least integer at every Bell count."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 2$，设 $B_r$ 为 $r$ 元集合的划分数，$P_r$ 为前 $r$ 个素数的乘积。$P_r$ 是否恰有 $B_r$ 种分解为大于一的平方自由整数的无序因式分解，并且是具有该分解数的最小正整数？",
+          "title": "具有贝尔数个平方自由因式分解的最小整数",
+          "value": "猜想询问前若干素数的乘积是否对每个贝尔数给出具有该分解数的最小整数。"
+        }
+      }
+    }
+  }
 }
